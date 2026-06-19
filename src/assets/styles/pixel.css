@@ -1,0 +1,199 @@
+/* 像素画容器 */
+.pixel-canvas-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.pixel-canvas {
+  display: grid;
+  gap: 1px;
+  background: var(--color-pixel-border);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  aspect-ratio: 1;
+  width: min(75vw, 360px);
+  overflow: hidden;
+  position: relative;
+}
+
+@media (min-width: 769px) {
+  .pixel-canvas {
+    width: 400px;
+  }
+}
+
+.pixel-cell {
+  aspect-ratio: 1;
+  border-radius: 1px;
+  transition: background-color 0.3s ease, transform 0.2s ease, opacity 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.pixel-cell.empty {
+  background: var(--color-pixel-empty);
+}
+
+.pixel-cell.empty:hover {
+  background: #d0d0d8;
+}
+
+.pixel-cell.filled {
+  background: var(--cell-color, var(--color-primary));
+}
+
+.pixel-cell.animating {
+  animation: pixelPop 0.4s ease forwards;
+}
+
+@keyframes pixelPop {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.15); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pixel-cell.celebration {
+  animation: pixelCelebrate 0.6s ease forwards;
+}
+
+@keyframes pixelCelebrate {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3); opacity: 0.8; }
+  60% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pixel-cell.highlight {
+  animation: pixelHighlight 1s ease 3;
+}
+
+@keyframes pixelHighlight {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.4); }
+}
+
+/* 像素画缩略图 */
+.pixel-thumbnail {
+  display: grid;
+  gap: 1px;
+  background: var(--color-pixel-border);
+  border-radius: var(--radius-sm);
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+}
+
+.pixel-thumbnail .pixel-cell {
+  border-radius: 0;
+}
+
+.pixel-thumbnail .pixel-cell.empty {
+  background: #e8e8ee;
+}
+
+/* 庆祝粒子效果 */
+.celebration-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiFall var(--fall-duration, 1.5s) ease-out forwards;
+  animation-delay: var(--fall-delay, 0s);
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(calc(100% + 40px)) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* 庆典完成卡片 */
+.celebration-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.celebration-card > div {
+  background: var(--color-bg-card);
+  border-radius: var(--radius-xl);
+  padding: var(--space-2xl);
+  text-align: center;
+  max-width: 320px;
+  width: 90%;
+  animation: scaleIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
+}
+
+.celebration-card h2 {
+  font-size: var(--font-size-xl);
+  margin-bottom: var(--space-sm);
+}
+
+.celebration-card p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-lg);
+}
+
+/* 像素画上的里程碑区域悬浮提示 */
+.pixel-cell .milestone-tooltip {
+  display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-text);
+  color: var(--color-text-inverse);
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 10px;
+  white-space: nowrap;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pixel-cell:hover .milestone-tooltip {
+  display: block;
+}
+
+
+/* 模糊预览 */
+.pixel-canvas.blurred {
+  filter: blur(6px);
+}
